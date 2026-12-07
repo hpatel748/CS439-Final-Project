@@ -1,0 +1,9 @@
+parameter,powertrain,value,unit,source_url,date_accessed,notes
+maintenance_cost,EV,,dollars_per_mile,,,
+maintenance_cost,Gas,,dollars_per_mile,,,
+insurance_cost,EV,,dollars_per_year,,,
+insurance_cost,Gas,,dollars_per_year,,,
+resale_fraction_5yr,EV,,fraction_of_msrp,,,
+resale_fraction_5yr,Gas,,fraction_of_msrp,,,
+resale_fraction_8yr,EV,,fraction_of_msrp,,,
+resale_fraction_8yr,Gas,,fraction_of_msrp,,,
