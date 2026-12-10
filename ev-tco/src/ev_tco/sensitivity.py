@@ -234,8 +234,10 @@ def build_regression_observations(
         result["ev_purchase_premium"] = result["ev_msrp"] - result["gas_msrp"]
         result["ev_minus_gas_tco"] = result["ev_total_tco"] - result["gas_total_tco"]
         observations.append(result[[
-            "pair_id", "state", "miles_per_year", "ev_purchase_premium",
-            "elec_cents_per_kwh", "gas_usd_per_gal", "ev_minus_gas_tco",
+            "pair_id", "state", "ev_make", "ev_baseModel", "gas_make",
+            "gas_baseModel", "ev_body_class", "miles_per_year",
+            "ev_purchase_premium", "elec_cents_per_kwh", "gas_usd_per_gal",
+            "kwh_per_100mi", "gas_mpg", "ev_minus_gas_tco",
         ]])
     return pd.concat(observations, ignore_index=True)
 

@@ -10,3 +10,5 @@ data/clean/*
 !data/clean/breakeven_price_fuel_only_pairs_states_12000mi.csv
 !data/clean/tco_5yr_sensitivity_pairs_12000mi.csv
 !data/clean/tco_5yr_sensitivity_summary_12000mi.csv
+!data/clean/tco_model_comparison_results.csv
+!data/clean/tco_model_errors_by_pair.csv

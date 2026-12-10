@@ -73,6 +73,7 @@ python -m ev_tco.check_inputs
 python -m ev_tco.breakeven --miles 12000
 python -m ev_tco.tco --miles 12000
 python -m ev_tco.sensitivity --miles 12000
+python -m ev_tco.models
 python -m unittest discover -s tests
 ```
 
@@ -96,11 +97,24 @@ The eight-year results are labeled sensitivities, not sourced forecasts. See
 The analysis assumes home charging and fixed energy prices, and excludes
 financing, taxes, and discounting.
 
+The model comparison predicts the five-year EV-minus-gas TCO gap across the
+same five mileage levels from energy prices, annual mileage, purchase premium,
+vehicle class, and efficiency. It compares intercept-only, mileage-only OLS,
+full OLS, ridge, and random forest using five-fold cross-validation grouped
+separately by vehicle pair and state. The results CSV reports RMSE, MAE, and
+R²; a second CSV reports errors by pair.
+
 Small result CSVs for the headline analyses:
 
 - [Fuel-only state results](ev-tco/data/clean/breakeven_price_fuel_only_pairs_states_12000mi.csv)
 - [Five-year TCO sensitivity by pair](ev-tco/data/clean/tco_5yr_sensitivity_pairs_12000mi.csv)
 - [Five-year TCO sensitivity summary](ev-tco/data/clean/tco_5yr_sensitivity_summary_12000mi.csv)
+
+Model comparison outputs:
+
+- [Cross-validation metrics](ev-tco/data/clean/tco_model_comparison_results.csv)
+- [Errors by pair](ev-tco/data/clean/tco_model_errors_by_pair.csv)
+- [Model comparison figure](ev-tco/figures/06_tco_model_comparison.png)
 
 Other raw downloads and generated outputs remain git-ignored and can be
 regenerated with the commands above. Figures are saved in `ev-tco/figures/`.
