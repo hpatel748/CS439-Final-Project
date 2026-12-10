@@ -61,6 +61,9 @@ With the virtual environment activated, run the full pipeline from `ev-tco/`:
 ./run_all.sh
 ```
 
+On Windows, `run_all.sh` requires Bash. Use PowerShell or Command Prompt to
+run the individual commands below instead.
+
 The script fetches and prepares data, runs EDA and all ownership/model
 analyses, then runs the tests. It stops on the first failure. The first run
 requires internet access and an EIA key; fetch commands reuse cached files
