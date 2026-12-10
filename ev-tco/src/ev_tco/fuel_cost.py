@@ -19,6 +19,7 @@ import pandas as pd
 
 from ev_tco import config
 from ev_tco.clean_vehicles import DEFAULT_YEAR
+from ev_tco.manual_inputs import filter_analysis_pairs
 from ev_tco.state_energy import DEFAULT_END, DEFAULT_START
 
 logger = logging.getLogger(__name__)
@@ -29,6 +30,7 @@ DEFAULT_MILES = 12_000
 
 def attach_efficiency(pairs: pd.DataFrame, models: pd.DataFrame) -> pd.DataFrame:
     """Add kWh/100mi for the EV and mpg for the gas car of each pair."""
+    pairs = filter_analysis_pairs(pairs)
     ev = models[models["powertrain"] == "EV"][["make", "baseModel", "body_class", "kwh_per_100mi"]]
     gas = models[models["powertrain"] == "Gas"][["make", "baseModel", "body_class", "mpg_or_mpge"]]
 
@@ -66,7 +68,9 @@ def main() -> None:
     energy = pd.read_csv(config.DATA_CLEAN / f"state_energy_{DEFAULT_START}_{DEFAULT_END}.csv")
     energy = energy[["state", "elec_cents_per_kwh", "gas_usd_per_gal", "low_confidence"]]
 
-    pairs = attach_efficiency(pd.read_csv(PAIRS), models)
+    pairs = attach_efficiency(
+        pd.read_csv(PAIRS, dtype={"include_in_analysis": "string"}), models
+    )
     result = fuel_costs(pairs, energy, args.miles)
 
     out_path = config.DATA_CLEAN / f"fuel_cost_pairs_states_{args.miles}mi.csv"

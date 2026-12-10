@@ -1,19 +1,19 @@
-pair_id,ev_make,ev_baseModel,ev_body_class,gas_make,gas_baseModel,gas_body_class,rationale
-1,Chevrolet,Equinox,Small SUV,Chevrolet,Equinox,Small SUV,same nameplate
-2,Chevrolet,Blazer,Small SUV,Chevrolet,Blazer,Small SUV,same nameplate
-3,Tesla,Model Y,Small SUV,Honda,CR-V,Small SUV,best-selling EV vs best-selling compact SUV
-4,Ford,Mustang Mach-E,Small SUV,Ford,Escape,Small SUV,same brand
-5,Hyundai,Ioniq 5,Small SUV,Hyundai,Tucson,Small SUV,same brand
-6,Kia,EV6,Small SUV,Kia,Sportage,Small SUV,same brand
-7,Volkswagen,ID.4,Small SUV,Volkswagen,Tiguan,Small SUV,same brand
-8,Tesla,Model 3,Sedan,Honda,Accord,Sedan,mainstream sedan buyer
-9,Genesis,G80,Sedan,Genesis,G80,Sedan,same nameplate
-10,Mercedes-Benz,CLA-Class,Compact car,Mercedes-Benz,CLA-Class,Compact car,same nameplate
-11,Tesla,Model 3,Sedan,Hyundai,Sonata,Sedan,second comparison for robustness
-12,BMW,i4,Compact car,Genesis,G70,Compact car,compact luxury sedan rival
-13,Fiat,500e,Compact car,MINI,Cooper,Compact car,small city car
-14,Honda,Prologue,Standard SUV,Honda,Pilot,Standard SUV,same brand
-15,Hyundai,Ioniq 9,Standard SUV,Hyundai,Palisade,Standard SUV,same brand
-16,Kia,EV9,Standard SUV,Ford,Explorer,Standard SUV,cross-shop three-row SUV
-17,Chevrolet,Silverado,Pickup,Chevrolet,Silverado,Pickup,same nameplate
-18,GMC,Sierra,Pickup,GMC,Sierra,Pickup,same nameplate
+pair_id,ev_make,ev_baseModel,ev_body_class,gas_make,gas_baseModel,gas_body_class,rationale,include_in_analysis,exclusion_reason
+1,Chevrolet,Equinox,Small SUV,Chevrolet,Equinox,Small SUV,same nameplate,true,
+2,Chevrolet,Blazer,Small SUV,Chevrolet,Blazer,Small SUV,same nameplate,true,
+3,Tesla,Model Y,Small SUV,Honda,CR-V,Small SUV,best-selling EV vs best-selling compact SUV,true,
+4,Ford,Mustang Mach-E,Small SUV,Ford,Escape,Small SUV,same brand,true,
+5,Hyundai,Ioniq 5,Small SUV,Hyundai,Tucson,Small SUV,same brand,true,
+6,Kia,EV6,Small SUV,Kia,Sportage,Small SUV,same brand,true,
+7,Volkswagen,ID.4,Small SUV,Volkswagen,Tiguan,Small SUV,same brand,true,
+8,Tesla,Model 3,Sedan,Honda,Accord,Sedan,mainstream sedan buyer,true,
+9,Genesis,G80,Sedan,Genesis,G80,Sedan,same nameplate,false,Excluded: Genesis discontinued U.S. sales after model year 2024; no 2026 MSRP exists.
+10,Mercedes-Benz,CLA-Class,Compact car,Mercedes-Benz,CLA-Class,Compact car,same nameplate,true,
+11,Tesla,Model 3,Sedan,Hyundai,Sonata,Sedan,second comparison for robustness,true,
+12,BMW,i4,Compact car,Genesis,G70,Compact car,compact luxury sedan rival,true,
+13,Fiat,500e,Compact car,MINI,Cooper,Compact car,small city car,true,
+14,Honda,Prologue,Standard SUV,Honda,Pilot,Standard SUV,same brand,true,
+15,Hyundai,Ioniq 9,Standard SUV,Hyundai,Palisade,Standard SUV,same brand,true,
+16,Kia,EV9,Standard SUV,Ford,Explorer,Standard SUV,cross-shop three-row SUV,true,
+17,Chevrolet,Silverado,Pickup,Chevrolet,Silverado,Pickup,same nameplate,true,
+18,GMC,Sierra,Pickup,GMC,Sierra,Pickup,same nameplate,true,

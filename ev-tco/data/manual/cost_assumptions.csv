@@ -1,9 +1,11 @@
 parameter,powertrain,value,unit,source_url,date_accessed,notes
-maintenance_cost,EV,,dollars_per_mile,,,
-maintenance_cost,Gas,,dollars_per_mile,,,
-insurance_cost,EV,,dollars_per_year,,,
-insurance_cost,Gas,,dollars_per_year,,,
-resale_fraction_5yr,EV,,fraction_of_msrp,,,
-resale_fraction_5yr,Gas,,fraction_of_msrp,,,
-resale_fraction_8yr,EV,,fraction_of_msrp,,,
-resale_fraction_8yr,Gas,,fraction_of_msrp,,,
+maintenance_cost,EV,0.031,dollars_per_mile,https://advocacy.consumerreports.org/wp-content/uploads/2020/10/TCO-Fact-Sheet-Chapter-2-FINAL-2.pdf,2026-12-10,"Consumer Reports estimated lifetime BEV maintenance and repair average; applied as a constant rate to both ownership horizons, not vehicle- or horizon-specific."
+maintenance_cost,Gas,0.061,dollars_per_mile,https://advocacy.consumerreports.org/wp-content/uploads/2020/10/TCO-Fact-Sheet-Chapter-2-FINAL-2.pdf,2026-12-10,"Consumer Reports estimated lifetime ICE maintenance and repair average; applied as a constant rate to both ownership horizons, not vehicle- or horizon-specific."
+insurance_cost,EV,3159,dollars_per_year,https://insurify.com/car-insurance/report/electric-vehicle-insurance-costs/,2026-12-10,"Insurify 2026 full-coverage average across all model years; quote population and driver/geography mix, not specifically new 2026 vehicles."
+insurance_cost,Gas,2218,dollars_per_year,https://insurify.com/car-insurance/report/electric-vehicle-insurance-costs/,2026-12-10,"Insurify 2026 full-coverage average across all model years; quote population and driver/geography mix, not specifically new 2026 vehicles."
+resale_fraction_5yr,EV,0.4,fraction_of_msrp,https://deepblue.lib.umich.edu/bitstreams/22d72985-76d8-4ab5-875d-3c4a18a046c7/download,2026-12-10,"Approximate year-5 BEV retention from a U.S. study of about 150,000 Craigslist listings in 17 cities; listing prices, not transactions; not model- or class-specific."
+resale_fraction_5yr,Gas,0.6,fraction_of_msrp,https://deepblue.lib.umich.edu/bitstreams/22d72985-76d8-4ab5-875d-3c4a18a046c7/download,2026-12-10,"Approximate year-5 ICEV retention from a U.S. study of about 150,000 Craigslist listings in 17 cities; listing prices, not transactions; not model- or class-specific."
+resale_fraction_8yr_optimistic,EV,0.31,fraction_of_msrp,https://deepblue.lib.umich.edu/bitstreams/22d72985-76d8-4ab5-875d-3c4a18a046c7/download,2026-12-10,"Analyst-selected 8-year sensitivity, not a published 8-year value: 0.40 five-year retention minus 0.03 per year for three years; maintains the 0.20 EV/gas gap."
+resale_fraction_8yr_optimistic,Gas,0.51,fraction_of_msrp,https://deepblue.lib.umich.edu/bitstreams/22d72985-76d8-4ab5-875d-3c4a18a046c7/download,2026-12-10,"Analyst-selected 8-year sensitivity, not a published 8-year value: 0.60 five-year retention minus 0.03 per year for three years; maintains the 0.20 EV/gas gap."
+resale_fraction_8yr_pessimistic,EV,0.21,fraction_of_msrp,https://deepblue.lib.umich.edu/bitstreams/22d72985-76d8-4ab5-875d-3c4a18a046c7/download,2026-12-10,"Analyst-selected 8-year sensitivity, not a published 8-year value: applies the same 0.03 annual decline as the optimistic case, then widens the five-year 0.20 EV/gas retention gap to 1.5 times (0.30)."
+resale_fraction_8yr_pessimistic,Gas,0.51,fraction_of_msrp,https://deepblue.lib.umich.edu/bitstreams/22d72985-76d8-4ab5-875d-3c4a18a046c7/download,2026-12-10,"Analyst-selected 8-year sensitivity, not a published 8-year value: 0.60 five-year retention minus 0.03 per year for three years; the EV/gas gap is widened only on the EV side."
