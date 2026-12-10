@@ -1,8 +1,4 @@
-"""First look at the vehicles data: EV vs gas counts per year and data quality.
-
-Usage:
-    python -m ev_tco.explore_vehicles
-"""
+"""Summarize vehicle counts and data quality before cleaning."""
 from __future__ import annotations
 
 import pandas as pd

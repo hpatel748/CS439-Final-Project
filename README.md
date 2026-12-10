@@ -23,7 +23,8 @@ Harshit Patel and Siya Goyal, CS 439.
 
 ## Setup
 
-From the repository root, create the local EIA key file:
+Use Python 3.12.6, the version used to generate and test the committed
+outputs. From the repository root, create the local EIA key file:
 
 ```bash
 cp ev-tco/.env.example ev-tco/.env
@@ -40,7 +41,8 @@ Then install the project from `ev-tco/`:
 cd ev-tco
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-python -m pip install -e .
+python -m pip install -r requirements.txt
+python -m pip install -e . --no-deps
 ```
 
 If `import ev_tco` fails after `pip install -e .`, make the source package
@@ -53,7 +55,18 @@ export PYTHONPATH=src             # macOS/Linux
 
 ## Run
 
-Run commands from `ev-tco/`. To download and rebuild the source data:
+With the virtual environment activated, run the full pipeline from `ev-tco/`:
+
+```bash
+./run_all.sh
+```
+
+The script fetches and prepares data, runs EDA and all ownership/model
+analyses, then runs the tests. It stops on the first failure. The first run
+requires internet access and an EIA key; fetch commands reuse cached files
+from `ev-tco/data/raw/` on later runs.
+
+To run stages individually, use these commands in order from `ev-tco/`:
 
 ```bash
 python -m ev_tco.fetch_vehicles
@@ -64,11 +77,6 @@ python -m ev_tco.fetch_gasoline
 python -m ev_tco.state_energy
 python -m ev_tco.eda_plots
 python -m ev_tco.fuel_cost
-```
-
-Then run the ownership analyses and tests:
-
-```bash
 python -m ev_tco.check_inputs
 python -m ev_tco.breakeven --miles 12000
 python -m ev_tco.tco --miles 12000
@@ -76,9 +84,6 @@ python -m ev_tco.sensitivity --miles 12000
 python -m ev_tco.models
 python -m unittest discover -s tests
 ```
-
-The first data run requires internet access and an EIA key. Fetch commands
-reuse files already cached in `ev-tco/data/raw/` on later runs.
 
 ## Data and outputs
 
@@ -104,6 +109,18 @@ full OLS, ridge, and random forest using five-fold cross-validation grouped
 separately by vehicle pair and state. The results CSV reports RMSE, MAE, and
 R²; a second CSV reports errors by pair.
 
+The feature ablation compares Ridge and random forest under both CV groupings:
+A uses energy prices and mileage; B adds vehicle efficiency and body class; C
+adds the MSRP premium; D adds annual fuel savings, premium-to-savings
+break-even years, and log mileage. Leave-one-pair-out CV separately evaluates
+Ridge and random forest with feature set D, reporting overall and held-out-pair
+errors. On the generated scenarios, set D's best pair-grouped result is Ridge
+(RMSE $1,024, MAE $745, R² 0.947); its best state-grouped result is random
+forest (RMSE $221, MAE $121, R² 0.998). Leave-one-pair-out set D results are
+Ridge RMSE $683 / MAE $528 / R² 0.976 and random forest RMSE $1,670 / MAE
+$1,183 / R² 0.859. These models predict TCO values calculated by the project
+formula, not observed ownership costs.
+
 Small result CSVs for the headline analyses:
 
 - [Fuel-only state results](ev-tco/data/clean/breakeven_price_fuel_only_pairs_states_12000mi.csv)
@@ -115,9 +132,19 @@ Model comparison outputs:
 - [Cross-validation metrics](ev-tco/data/clean/tco_model_comparison_results.csv)
 - [Errors by pair](ev-tco/data/clean/tco_model_errors_by_pair.csv)
 - [Model comparison figure](ev-tco/figures/06_tco_model_comparison.png)
+- [Feature-set comparison](ev-tco/data/clean/tco_feature_set_comparison.csv)
+- [Feature-set comparison figure](ev-tco/figures/07_tco_feature_set_comparison.png)
+- [Leave-one-pair-out results](ev-tco/data/clean/tco_model_lopo_results.csv)
 
 Other raw downloads and generated outputs remain git-ignored and can be
 regenerated with the commands above. Figures are saved in `ev-tco/figures/`.
+
+## Contributions
+
+- Harshit Patel: data pipeline, exploratory data analysis, and report.
+- Siya Goyal: MSRP and cost sourcing, TCO, sensitivity, and model analyses.
+
+The team reports equal overall contributions across these work areas.
 
 ## Sources
 

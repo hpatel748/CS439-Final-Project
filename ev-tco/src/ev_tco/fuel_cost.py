@@ -1,15 +1,4 @@
-"""Annual fuel cost per matched EV/gas pair and state (energy only, no purchase price).
-
-For each pair in data/manual/pairs_interim.csv and each state, computes
-    EV  annual cost = miles x (kWh per 100 mi / 100) x (cents per kWh / 100)
-    Gas annual cost = miles x ($ per gal / mpg)
-using the trailing-window state prices from state_energy. Home charging at the
-residential rate is assumed, and charging losses are not modeled.
-
-Usage:
-    python -m ev_tco.fuel_cost
-    python -m ev_tco.fuel_cost --miles 15000
-"""
+"""Calculate annual energy-only costs for matched EV and gasoline pairs."""
 from __future__ import annotations
 
 import argparse

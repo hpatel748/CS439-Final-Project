@@ -1,8 +1,4 @@
-"""Calculate purchase-price and fuel-only break-even years for priced pairs.
-
-Usage:
-    python -m ev_tco.breakeven --miles 12000
-"""
+"""Calculate purchase-price and fuel-only break-even years for matched pairs."""
 from __future__ import annotations
 
 import argparse

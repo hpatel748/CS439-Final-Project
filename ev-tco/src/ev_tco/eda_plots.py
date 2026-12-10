@@ -1,11 +1,4 @@
-"""Exploratory plots for the interim report, plus the key numbers behind them.
-
-Reads the raw and cleaned files produced by the earlier steps and writes PNGs
-to figures/. Run the fetch and clean modules first.
-
-Usage:
-    python -m ev_tco.eda_plots
-"""
+"""Generate exploratory plots and summary statistics for project data."""
 from __future__ import annotations
 
 import logging

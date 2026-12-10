@@ -1,9 +1,4 @@
-"""Download the FuelEconomy.gov vehicles dataset and print a quick summary.
-
-Usage:
-    python -m ev_tco.fetch_vehicles           # download if not already cached
-    python -m ev_tco.fetch_vehicles --force   # re-download
-"""
+"""Download and summarize the FuelEconomy.gov vehicle dataset."""
 from __future__ import annotations
 
 import argparse

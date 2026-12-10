@@ -1,13 +1,4 @@
-"""Build a model-level vehicles table for one model year.
-
-Keeps pure EVs and pure gasoline cars (plug-in hybrids excluded), merges
-2WD/4WD into one body class, and collapses trims to one row per model using
-median efficiency.
-
-Usage:
-    python -m ev_tco.clean_vehicles              # model year 2026
-    python -m ev_tco.clean_vehicles --year 2025
-"""
+"""Clean vehicle data into one row per model, body class, and powertrain."""
 from __future__ import annotations
 
 import argparse

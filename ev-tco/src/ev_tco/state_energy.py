@@ -1,14 +1,4 @@
-"""Build one row per state with trailing-window average energy prices.
-
-Electricity: residential price (cents per kWh), mean over the monthly values
-in the window. Gasoline: regular retail price (dollars per gallon), mean over
-the weekly values in the window, taken from the state's own EIA series where
-one exists and otherwise from its PADD region (see data/manual/state_gas_area.csv).
-
-Usage:
-    python -m ev_tco.state_energy
-    python -m ev_tco.state_energy --start 2025-10 --end 2026-09
-"""
+"""Build trailing-window state electricity and gasoline prices from EIA data."""
 from __future__ import annotations
 
 import argparse

@@ -1,13 +1,4 @@
-"""Download weekly retail regular gasoline prices from the EIA API.
-
-Prices are dollars per gallon, reported for the US, regional (PADD) areas and
-a few states and cities. The API key is read from the EIA_API_KEY variable
-(.env file at the repo root, or the environment).
-
-Usage:
-    python -m ev_tco.fetch_gasoline
-    python -m ev_tco.fetch_gasoline --start 2020-01-01 --force
-"""
+"""Download EIA weekly regular-gasoline prices."""
 from __future__ import annotations
 
 import argparse

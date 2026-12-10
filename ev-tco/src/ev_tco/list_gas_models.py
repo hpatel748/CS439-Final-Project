@@ -1,9 +1,4 @@
-"""List gasoline models per body class, to choose pairing candidates from real rows.
-
-Usage:
-    python -m ev_tco.list_gas_models                 # all analysis classes
-    python -m ev_tco.list_gas_models --body-class Sedan
-"""
+"""List gasoline models by body class for vehicle-pair selection."""
 from __future__ import annotations
 
 import argparse

@@ -1,8 +1,4 @@
-"""Validate hand-entered prices and assumptions before the TCO analysis.
-
-Usage:
-    python -m ev_tco.check_inputs --pairs 18
-"""
+"""Validate manually sourced prices and assumptions before TCO analysis."""
 from __future__ import annotations
 
 import argparse

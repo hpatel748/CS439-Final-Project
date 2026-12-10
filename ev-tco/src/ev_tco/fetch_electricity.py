@@ -1,14 +1,4 @@
-"""Download monthly residential electricity prices by state from the EIA API.
-
-Prices are in cents per kWh. The API key is read from the EIA_API_KEY
-variable (set in a .env file at the repo root, or in the environment) and is
-never logged or written to disk.
-
-Usage:
-    echo 'EIA_API_KEY=your_key_here' > .env
-    python -m ev_tco.fetch_electricity
-    python -m ev_tco.fetch_electricity --start 2020-01 --force
-"""
+"""Download EIA monthly residential electricity prices by state."""
 from __future__ import annotations
 
 import argparse

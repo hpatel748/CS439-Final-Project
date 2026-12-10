@@ -1,13 +1,4 @@
-"""Compare five- and eight-year total ownership costs for matched vehicles.
-
-The estimate holds energy prices, annual mileage, maintenance, and insurance
-constant over the ownership period. It excludes taxes, incentives, financing,
-charging losses, and discounting; see the README for assumptions.
-
-Usage:
-    python -m ev_tco.tco
-    python -m ev_tco.tco --miles 15000
-"""
+"""Compare five- and eight-year total ownership costs for matched vehicles."""
 from __future__ import annotations
 
 import argparse
