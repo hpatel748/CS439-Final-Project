@@ -23,6 +23,8 @@ Harshit Patel and Siya Goyal, CS 439.
 
 ## Setup
 
+git clone https://github.com/hpatel748/CS439-Final-Project
+
 Use Python 3.12.6, the version used to generate and test the committed
 outputs. From the repository root, create the local EIA key file:
 
